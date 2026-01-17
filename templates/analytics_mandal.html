@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mandal Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>Mandal-wise Registrations</h2>
+
+<canvas id="mandalChart" width="700" height="350"></canvas>
+
+<script>
+const labels = {{ data | map(attribute=0) | list | tojson }};
+const values = {{ data | map(attribute=1) | list | tojson }};
+
+new Chart(document.getElementById("mandalChart"), {
+    type: "bar",
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Patients",
+            data: values,
+            backgroundColor: "#2e7d32"
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+
+<br>
+<a href="/scan">⬅ Back</a>
+
+</body>
+</html>

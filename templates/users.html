@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Management</title>
+</head>
+<body>
+
+<h2>User Management (Admin Only)</h2>
+
+<form method="post">
+    <input name="username" placeholder="Username" required>
+    <input name="password" placeholder="Password" required>
+    <select name="role">
+        <option value="STAFF">STAFF</option>
+        <option value="ADMIN">ADMIN</option>
+    </select>
+    <button type="submit">Add User</button>
+</form>
+
+<hr>
+
+<table border="1" cellpadding="8">
+<tr>
+    <th>Username</th>
+    <th>Role</th>
+</tr>
+{% for u in users %}
+<tr>
+    <td>{{ u[0] }}</td>
+    <td>{{ u[1] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/scan">⬅ Back</a>
+
+</body>
+</html>

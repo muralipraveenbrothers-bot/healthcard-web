@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Village Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>Village-wise Registrations</h2>
+
+<div>
+    <a href="?filter=all">All</a> |
+    <a href="?filter=today">Today</a> |
+    <a href="?filter=month">This Month</a> |
+    <a href="/analytics/export">📥 Export Excel</a>
+</div>
+
+<canvas id="villageChart" width="700" height="350"></canvas>
+
+<script>
+const labels = {{ data | map(attribute=0) | list | tojson }};
+const values = {{ data | map(attribute=1) | list | tojson }};
+
+new Chart(document.getElementById("villageChart"), {
+    type: "bar",
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Patients",
+            data: values,
+            backgroundColor: "#1976d2"
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+
+<br>
+<a href="/scan">⬅ Back</a>
+
+</body>
+</html>
+

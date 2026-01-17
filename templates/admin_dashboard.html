@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f9; }
+        .container { width: 90%; margin: auto; }
+        .cards { display: flex; gap: 20px; margin-top: 20px; }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 220px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .card h2 { margin: 10px 0; color: #1976d2; }
+        .nav { margin-top: 30px; }
+        .nav a {
+            margin-right: 15px;
+            text-decoration: none;
+            padding: 8px 14px;
+            background: #1976d2;
+            color: white;
+            border-radius: 5px;
+        }
+        .nav a.logout { background: #d32f2f; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏥 PM Brothers – Admin Dashboard</h1>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Total Cards</h3>
+            <h2>{{ total_cards }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Today Registrations</h3>
+            <h2>{{ today_cards }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Amount</h3>
+            <h2>₹ {{ total_amount }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Villages Covered</h3>
+            <h2>{{ villages }}</h2>
+        </div>
+    </div>
+
+    <div class="nav">
+        <a href="/analytics/village">📊 Village Analytics</a>
+        <a href="/analytics/mandal">📊 Mandal Analytics</a>
+        <a href="/analytics/district">📊 District Analytics</a>
+        <a href="/admin/users">👥 Manage Users</a>
+        <a href="/scan">🪪 Card Scan</a>
+        <a href="/logout" class="logout">🚪 Logout</a>
+    </div>
+</div>
+
+</body>
+</html>
